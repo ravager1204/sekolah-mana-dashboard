@@ -1,0 +1,48 @@
+name: 'sekolah_mana'
+version: '1.0.0'
+config-version: 2
+
+profile: 'sekolah_mana'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+  - "logs"
+
+models:
+  sekolah_mana:
+    # Bronze layer - raw data staging
+    bronze:
+      +materialized: table
+      +schema: bronze
+      +tags: ['bronze', 'raw']
+    
+    # Silver layer - cleaned and validated
+    silver:
+      +materialized: table
+      +schema: silver
+      +tags: ['silver', 'cleaned']
+    
+    # Gold layer - analytics ready
+    gold:
+      +materialized: table
+      +schema: gold
+      +tags: ['gold', 'analytics']
+
+# Data quality tests
+tests:
+  sekolah_mana:
+    +store_failures: true
+    +schema: test_results
+
+ # Variables
+vars:
+  current_year: 2024
+  start_year: 2018

@@ -1,0 +1,28 @@
+sekolah_mana:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'postgres') }}"
+      port: "{{ env_var('POSTGRES_PORT', 5432) | int }}"
+      user: "{{ env_var('POSTGRES_USER', 'airflow') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'airflow') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'education_dw') }}"
+      schema: public
+      threads: 4
+      keepalives_idle: 0
+      connect_timeout: 10
+      search_path: "public,bronze,silver,gold"
+    
+    prod:
+      type: postgres
+      host: "{{ env_var('POSTGRES_PROD_HOST') }}"
+      port: "{{ env_var('POSTGRES_PROD_PORT', 5432) | int }}"
+      user: "{{ env_var('POSTGRES_PROD_USER') }}"
+      password: "{{ env_var('POSTGRES_PROD_PASSWORD') }}"
+      dbname: "{{ env_var('POSTGRES_PROD_DB') }}"
+      schema: public
+      threads: 4
+      keepalives_idle: 0
+      connect_timeout: 10
+      search_path: "public,bronze,silver,gold"

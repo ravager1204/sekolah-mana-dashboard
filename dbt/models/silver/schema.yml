@@ -1,0 +1,174 @@
+version: 2
+
+models:
+  - name: teachers
+    description: "Cleaned and standardized teachers data by district, stage, and sex"
+    columns:
+      - name: teacher_key
+        description: "Surrogate key for teachers dimension"
+        tests:
+          - unique
+          - not_null
+      - name: date
+        description: "Date of observation"
+        tests:
+          - not_null
+      - name: year
+        description: "Year extracted from date"
+        tests:
+          - not_null
+      - name: state
+        description: "Malaysian state"
+        tests:
+          - not_null
+      - name: district
+        description: "District name"
+        tests:
+          - not_null
+      - name: stage
+        description: "Education stage (primary, secondary)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['primary', 'secondary']
+      - name: sex
+        description: "Sex category"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['male', 'female', 'both']
+      - name: teachers
+        description: "Number of teachers"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      - name: is_state_level
+        description: "Flag indicating state-level aggregate"
+      - name: is_national_level
+        description: "Flag indicating national-level aggregate"
+
+  - name: enrollment
+    description: "Cleaned and standardized student enrollment data by district, stage, and sex"
+    columns:
+      - name: enrollment_key
+        description: "Surrogate key for enrollment dimension"
+        tests:
+          - unique
+          - not_null
+      - name: date
+        description: "Date of observation"
+        tests:
+          - not_null
+      - name: year
+        description: "Year extracted from date"
+        tests:
+          - not_null
+      - name: state
+        description: "Malaysian state"
+        tests:
+          - not_null
+      - name: district
+        description: "District name"
+        tests:
+          - not_null
+      - name: stage
+        description: "Education stage (primary, secondary, preschool)"
+        tests:
+          - not_null
+      - name: sex
+        description: "Sex category"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['male', 'female', 'both']
+      - name: students
+        description: "Number of students enrolled"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      - name: is_state_level
+        description: "Flag indicating state-level aggregate"
+      - name: is_national_level
+        description: "Flag indicating national-level aggregate"
+
+  - name: schools
+    description: "Cleaned and standardized schools count data by district, stage, and type"
+    columns:
+      - name: school_key
+        description: "Surrogate key for schools dimension"
+        tests:
+          - unique
+          - not_null
+      - name: date
+        description: "Date of observation"
+        tests:
+          - not_null
+      - name: year
+        description: "Year extracted from date"
+        tests:
+          - not_null
+      - name: state
+        description: "Malaysian state"
+        tests:
+          - not_null
+      - name: district
+        description: "District name"
+        tests:
+          - not_null
+      - name: stage
+        description: "Education stage (primary, secondary, preschool)"
+        tests:
+          - not_null
+      - name: school_type
+        description: "School type"
+        tests:
+          - not_null
+      - name: schools
+        description: "Number of schools"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      - name: is_state_level
+        description: "Flag indicating state-level aggregate"
+      - name: is_national_level
+        description: "Flag indicating national-level aggregate"
+
+  - name: completion
+    description: "Cleaned and standardized school completion rate data by state, stage, and sex"
+    columns:
+      - name: completion_key
+        description: "Surrogate key for completion dimension"
+        tests:
+          - unique
+          - not_null
+      - name: date
+        description: "Date of observation"
+        tests:
+          - not_null
+      - name: year
+        description: "Year extracted from date"
+        tests:
+          - not_null
+      - name: state
+        description: "Malaysian state"
+        tests:
+          - not_null
+      - name: stage
+        description: "Education stage (primary, lower_secondary, upper_secondary)"
+        tests:
+          - not_null
+      - name: sex
+        description: "Sex category"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['male', 'female', 'both']
+      - name: completion_rate
+        description: "School completion rate as percentage"
+      - name: performance_category
+        description: "Performance category based on completion rate"
+      - name: is_national_level
+        description: "Flag indicating national-level aggregate"

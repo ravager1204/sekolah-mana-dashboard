@@ -1,0 +1,136 @@
+version: 2
+
+models:
+  - name: district_metrics
+    description: "Comprehensive district-level education metrics combining teachers, students, and schools"
+    columns:
+      - name: district_metric_key
+        description: "Surrogate key for district metrics"
+        tests:
+          - unique
+          - not_null
+      - name: year
+        description: "Year of observation"
+      - name: state
+        description: "Malaysian state"
+      - name: district
+        description: "District name"
+      - name: stage
+        description: "Education stage"
+      - name: student_teacher_ratio
+        description: "Number of students per teacher"
+      - name: students_per_school
+        description: "Average number of students per school"
+      - name: teachers_per_school
+        description: "Average number of teachers per school"
+      - name: pct_female_teachers
+        description: "Percentage of female teachers"
+      - name: pct_female_students
+        description: "Percentage of female students"
+
+  - name: state_kpis
+    description: "State-level key performance indicators and year-over-year trends"
+    columns:
+      - name: state_kpi_key
+        description: "Surrogate key for state KPIs"
+        tests:
+          - unique
+          - not_null
+      - name: year
+        description: "Year of observation"
+      - name: state
+        description: "Malaysian state"
+      - name: total_teachers
+        description: "Total number of teachers in state"
+      - name: total_students
+        description: "Total number of students in state"
+      - name: total_schools
+        description: "Total number of schools in state"
+      - name: avg_completion_rate
+        description: "Average completion rate across all stages"
+      - name: student_teacher_ratio
+        description: "State-wide student-teacher ratio"
+      - name: yoy_student_growth_pct
+        description: "Year-over-year student growth percentage"
+      - name: yoy_teacher_growth_pct
+        description: "Year-over-year teacher growth percentage"
+      - name: yoy_school_growth_pct
+        description: "Year-over-year school growth percentage"
+      - name: yoy_completion_change
+        description: "Year-over-year change in completion rate"
+
+  - name: national_trends
+    description: "National-level time series and trend analysis by education stage"
+    columns:
+      - name: national_trend_key
+        description: "Surrogate key for national trends"
+        tests:
+          - unique
+          - not_null
+      - name: year
+        description: "Year of observation"
+      - name: stage
+        description: "Education stage"
+      - name: total_teachers
+        description: "Total teachers nationally"
+      - name: total_students
+        description: "Total students nationally"
+      - name: total_schools
+        description: "Total schools nationally"
+      - name: student_teacher_ratio
+        description: "National student-teacher ratio"
+      - name: ma3_students
+        description: "3-year moving average of student count"
+      - name: ma3_student_teacher_ratio
+        description: "3-year moving average of student-teacher ratio"
+      - name: yoy_student_growth_pct
+        description: "Year-over-year student growth percentage"
+      - name: yoy_teacher_growth_pct
+        description: "Year-over-year teacher growth percentage"
+      - name: yoy_completion_change
+        description: "Year-over-year change in completion rate"
+
+  - name: district_rankings
+    description: "District performance rankings with composite scoring across multiple dimensions"
+    columns:
+      - name: ranking_key
+        description: "Surrogate key for district rankings"
+        tests:
+          - unique
+          - not_null
+      - name: year
+        description: "Year of observation"
+      - name: state
+        description: "Malaysian state"
+      - name: district
+        description: "District name"
+      - name: stage
+        description: "Education stage"
+      - name: overall_score
+        description: "Composite performance score (0-100, higher is better)"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100
+      - name: overall_rank
+        description: "National ranking within stage (1 = best)"
+      - name: state_rank
+        description: "Ranking within state and stage (1 = best)"
+      - name: national_percentile
+        description: "Percentile ranking nationally (0-100)"
+      - name: performance_category
+        description: "Performance category (Excellent, Very Good, Good, Satisfactory, Needs Improvement, Critical)"
+      - name: str_score
+        description: "Student-teacher ratio score (0-100)"
+      - name: completion_score
+        description: "Completion rate score (0-100)"
+      - name: gender_parity_score
+        description: "Gender parity score (0-100, 100 = perfect 50/50)"
+      - name: school_density_score
+        description: "School density score (0-100, optimal 300-800 students/school)"
+      - name: is_top_10
+        description: "Flag for top 10 districts nationally"
+      - name: is_top_50
+        description: "Flag for top 50 districts nationally"
+      - name: is_high_performer
+        description: "Flag for districts rated Excellent or Very Good"

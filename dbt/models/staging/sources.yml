@@ -1,0 +1,136 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Raw data layer from OpenDOSM API"
+    database: education_dw
+    schema: bronze
+    
+    tables:
+      - name: teachers_district_raw
+        description: "Raw teachers data by district, stage, and sex"
+        columns:
+          - name: date
+            description: "Date of observation (annual frequency)"
+            tests:
+              - not_null
+          - name: state
+            description: "Malaysian state or 'Malaysia' for national level"
+            tests:
+              - not_null
+          - name: district
+            description: "District name or 'All Districts' for state level"
+            tests:
+              - not_null
+          - name: stage
+            description: "Education stage (primary, secondary)"
+            tests:
+              - not_null
+          - name: sex
+            description: "Sex category (male, female, both)"
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['male', 'female', 'both']
+          - name: teachers
+            description: "Number of teachers"
+            tests:
+              - not_null
+          - name: ingestion_timestamp
+            description: "When data was ingested"
+          - name: source_file
+            description: "Source parquet file path"
+      
+      - name: enrolment_school_district_raw
+        description: "Raw student enrollment data by district, stage, and sex"
+        columns:
+          - name: date
+            description: "Date of observation (annual frequency)"
+            tests:
+              - not_null
+          - name: state
+            description: "Malaysian state or 'Malaysia' for national level"
+            tests:
+              - not_null
+          - name: district
+            description: "District name or 'All Districts' for state level"
+            tests:
+              - not_null
+          - name: stage
+            description: "Education stage (primary, secondary, preschool)"
+            tests:
+              - not_null
+          - name: sex
+            description: "Sex category (male, female, both)"
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['male', 'female', 'both']
+          - name: students
+            description: "Number of students enrolled"
+            tests:
+              - not_null
+          - name: ingestion_timestamp
+            description: "When data was ingested"
+          - name: source_file
+            description: "Source parquet file path"
+      
+      - name: schools_district_raw
+        description: "Raw schools count data by district, stage, and type"
+        columns:
+          - name: date
+            description: "Date of observation (annual frequency)"
+            tests:
+              - not_null
+          - name: state
+            description: "Malaysian state or 'Malaysia' for national level"
+            tests:
+              - not_null
+          - name: district
+            description: "District name or 'All Districts' for state level"
+            tests:
+              - not_null
+          - name: stage
+            description: "Education stage (primary, secondary, preschool)"
+            tests:
+              - not_null
+          - name: type
+            description: "School type (kebangsaan, jenis_kebangsaan, etc.)"
+            tests:
+              - not_null
+          - name: schools
+            description: "Number of schools"
+            tests:
+              - not_null
+          - name: ingestion_timestamp
+            description: "When data was ingested"
+          - name: source_file
+            description: "Source parquet file path"
+      
+      - name: completion_school_state_raw
+        description: "Raw school completion rates by state, stage, and sex"
+        columns:
+          - name: date
+            description: "Date of observation (annual frequency)"
+            tests:
+              - not_null
+          - name: state
+            description: "Malaysian state or 'Malaysia' for national level"
+            tests:
+              - not_null
+          - name: stage
+            description: "Education stage (primary, lower_secondary, upper_secondary)"
+            tests:
+              - not_null
+          - name: sex
+            description: "Sex category (male, female, both)"
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['male', 'female', 'both']
+          - name: completion
+            description: "Completion rate as percentage"
+          - name: ingestion_timestamp
+            description: "When data was ingested"
+          - name: source_file
+            description: "Source parquet file path"
